@@ -1,0 +1,64 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        google()
+    }
+}
+
+allprojects {
+    version = '1.0'
+    
+    ext {
+        appName = "Do An Cuoi Ky"
+        gdxVersion = '1.12.1'
+    }
+
+    repositories {
+        mavenCentral()
+        google()
+        maven { url "https://jitpack.io" }
+    }
+}
+
+project(":desktop") {
+    apply plugin: "java"
+    apply plugin: "application"
+    
+    java {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+    
+    application {
+        mainClass = "com.game.doancuoiky.DesktopLauncher"
+    }
+    
+    sourceSets.main.java.srcDirs = [ "src/" ]
+    sourceSets.main.resources.srcDirs += [ rootProject.file('Asset') ]
+    
+    dependencies {
+        implementation project(":core")
+        implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+        implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    }
+
+    tasks.named("run") {
+        workingDir = rootProject.file('.').absolutePath
+        ignoreExitValue = true
+    }
+}
+
+project(":core") {
+    apply plugin: "java"
+    
+    java {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+    sourceSets.main.java.srcDirs = [ "src/" ]
+    sourceSets.main.resources.srcDirs += [ rootProject.file('Asset') ]
+    
+    dependencies {
+        implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
+    }
+}

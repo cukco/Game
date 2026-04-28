@@ -1,0 +1,634 @@
+﻿You are a game designer. Create a 2D top-down action RPG called "Đồ Án Cuối Kỳ" 
+(Final Thesis). Here are the full specs:
+
+
+SETTING:
+A university campus that transforms into a surreal dungeon at night. 
+Normal hallways become labyrinths. Books fly. Screens glow red. 
+The atmosphere blends college stress with fantasy RPG aesthetics.
+
+
+MAIN CHARACTER - X:
+- Final-year student, sleep-deprived, anxious
+- Starts with 100 HP, 100 Stamina
+- Visual: messy hair, dark circles, wrinkled shirt, backpack
+- Movement: WASD or arrow keys
+- Basic attack: laptop slam (melee, low damage)
+- Unlocks pistol after Stage 1
+
+
+INVENTORY SYSTEM:
+- 3 Artifact slots (Não 100%, USB, Cà Phê)
+- Consumable slot for Coffee items
+- Each artifact gives passive + active bonus
+
+
+STATUS EFFECTS:
+- Sleepy: speed -20%, vision blurred (if no coffee)
+- Caffeinated: speed +30%, attack +10%
+- Overcaffeinated: screen shakes, movement input reversed 10% of time
+- Focus Mode (Não artifact): hints visible, puzzle timer +5 seconds
+Create the intro sequence for the game:
+
+
+TITLE SCREEN:
+- Background: dark dorm room, laptop glowing, coffee cup, stack of papers
+- Title: "ĐỒ ÁN CUỐI KỲ" in bold glitchy font
+- Subtitle: "Một game về sự sống còn học thuật"
+- Menu options: [BẮT ĐẦU] [CÀI ĐẶT] [THOÁT]
+- Ambient sound: keyboard typing, fan noise, distant crying
+
+
+OPENING CUTSCENE (2D illustrated panels, visual novel style):
+Panel 1: X hunched over laptop - "Deadline: 6 giờ nữa..."
+Panel 2: "Ngủ 5 phút rồi làm tiếp..." eyes closing
+Panel 3: Alarm rings - X wakes up, university looks WRONG
+Panel 4: Sky is purple, books float outside window, students frozen
+Panel 5: A booming voice - "MUỐN TỐT NGHIỆP À?"
+Panel 6: Giant silhouette of THT appears in the sky
+Panel 7: "ĐI TÌM 3 BẢO VẬT RỒI QUAY LẠI GẶP TA..."
+Panel 8: Map appears showing 3 locations - Library, Lab, Final Room
+Panel 9: X grips backpack - "...Được thôi."
+Design Stage 1 - THE LIBRARY for the game "Đồ Án Cuối Kỳ":
+
+
+ENVIRONMENT:
+- 3 floors, each a different puzzle zone
+- Floor 1: Entrance - books scattered, students asleep as obstacles
+- Floor 2: Maze of bookshelves, moving walls
+- Floor 3: Boss arena (circular room, books orbiting as projectiles)
+- Color palette: warm amber, dusty brown, eerie green lamp light
+- Hazards: flying books (dodge or deflect), paper avalanches, 
+  ink puddles (slow movement)
+
+
+PUZZLE MECHANIC - "Sắp Xếp Môn Học":
+- Player encounters a bookshelf with 12 random books
+- Each book = a subject with a course code (e.g., INT1449, MAT1093...)
+- Player must drag books into correct semester slots (Semester 1–8)
+- Wrong placement = flying book hits X for 10 damage
+- Correct placement = shelf glows green, path opens
+- Time limit: 45 seconds
+- Hint (unlocked by Não artifact): wrong books glow red faintly
+
+
+MINIBOSS - "Quản Thủ Thư Viện" (Mid-boss, Floor 2):
+- Attack pattern: throws overdue books, summons paper golems
+- Weakness: hit her stamp (glowing weak point on right hand)
+- Defeat drops: KEY to Floor 3 + 2x Coffee items
+
+
+BOSS - "THỦ THƯ KHÓ TÍNH":
+Stats:
+  HP: 500
+  Phase 1 (HP 500–250): 
+    - Throws books in spread pattern
+    - Summons "bibliography golems" (3 small enemies)
+    - Quote: "KHÔNG CÓ KIẾN THỨC MÀ ĐÒI TỐT NGHIỆP???"
+  Phase 2 (HP 250–0):
+    - Books now orbit as shield (must shoot gaps)
+    - Slams floor creating ink shockwaves
+    - Quote: "EM ĐỌC BAO NHIÊU TRANG RỒI???"
+
+
+BOSS DEFEAT DIALOGUE:
+Thủ Thư: "...Được rồi. Em biết sắp xếp kiến thức. Ta chấp nhận."
+X: "Cảm ơn cô... (thở phào)"
+Thủ Thư: "Nhưng phòng lab thì ta không đảm bảo đâu đó."
+
+
+REWARD:
+- 🧠 Artifact: NÃO HOẠT ĐỘNG 100%
+  Passive: Puzzle hints visible, timer +5s
+  Active (press Q): Slow motion for 3 seconds (cooldown 20s)
+- 🔫 Unlock: SÚNG LỤC (ranged attack, 30 bullets, refill at ammo boxes)
+- Trophy cutscene: brain artifact floats into X's backpack, glows
+Design Stage 2 - THE COMPUTER LAB for "Đồ Án Cuối Kỳ":
+
+
+ENVIRONMENT:
+- Large open room, 20 computer stations in grid
+- All monitors glow RED showing error codes
+- Flickering fluorescent lights
+- Dead plants in corner (very important environmental storytelling)
+- Floor cracked with glowing red code lines
+- Ambient sound: error beeps, fan whirring, one guy in corner still typing
+
+
+ENEMY SYSTEM - "BUG MONSTERS":
+Spawn from cracked monitors. Types:
+  
+  1. NULL POINTER (basic enemy):
+     - Looks like a floating red "NullPointerException" text with legs
+     - Moves toward player, contact damage 10HP
+     - Weak to: 3 pistol shots
+     
+  2. INFINITE LOOP (tank enemy):  
+     - Large spinning circle of code text
+     - Slow but high HP (80HP), rams into walls and bounces
+     - Weak to: shoot the center "break" weak point
+     - On death: explodes, nearby enemies take 20 damage
+     
+  3. SYNTAX ERROR (ranged enemy):
+     - Floats, throws semicolons and brackets as projectiles
+     - Hides behind monitors
+     - Weak to: flank attack
+     
+  4. STACK OVERFLOW (mini-boss enemy):
+     - Giant recursive monster that splits into 2 on death, 
+       then 2→4 (max 4 total)
+     - Must kill all 4 simultaneously (use area bomb item)
+     - Drops: AREA BOMB pickup (x2)
+
+
+WAVE SYSTEM:
+- 5 waves total
+- Wave 1: 5x Null Pointers
+- Wave 2: 3x Null Pointers + 2x Syntax Errors  
+- Wave 3: 1x Infinite Loop + 4x Null Pointers
+- Wave 4: 2x Infinite Loops + 2x Syntax Errors (lights go out - flashlight only)
+- Wave 5: 1x Stack Overflow + random mix
+
+
+ITEMS IN LAB:
+- 💊 Energy Drink (floor drops): Stamina +40
+- ☕ Cold Coffee (desk items): HP +15, Stamina +20 (less effective)
+- 🍗 Khô Gà (random desk): HP +25, flavor text: "Còn hạn dùng... có lẽ vậy"
+- 💣 Area Bomb: Destroy all enemies in radius
+- 🔋 Battery Pack: Refill pistol ammo +15
+
+
+SKILL UNLOCKS (find skill books in lab):
+- CTRL+Z: Undo last damage taken once (10 min cooldown, very rare)
+- STACK TRACE: Reveal all enemy positions for 5 seconds
+- COMPILE FORCE: X slams laptop, stun all nearby enemies 2 seconds
+
+
+STAGE CLEAR:
+- All waves cleared → USB materializes on main terminal
+- Terminal shows: "BUILD SUCCESSFUL - 0 errors, 0 warnings"  
+- X reaches for USB... one last error message flashes
+- Screen shows: "WARNING: Logic errors may still exist 😆"
+- X sighs
+
+
+REWARD:
+- 💻 Artifact: USB CODE KHÔNG BUG
+  Passive: Pistol damage +15%, ammo capacity +10
+  Active (press E): "Force Compile" - temporary invincibility 2s, 
+  all nearby enemies take 30 damage (cooldown 30s)
+Design the COFFEE SYSTEM as a recurring mechanic throughout all stages:
+
+
+COFFEE ITEM VARIANTS:
+
+
+1. ☕ Cà Phê Đen (common):
+   - HP +10, Stamina +30
+   - Effect: "Caffeinated" status 30 seconds (speed +30%)
+   - Visual: X's eyes snap open, little sparkles appear
+
+
+2. ☕ Cà Phê Sữa (uncommon):
+   - HP +20, Stamina +25  
+   - Effect: Caffeinated 20s + slight healing over time
+   - Visual: warmer glow effect
+
+
+3. ☕ Cà Phê Chồn (rare):
+   - HP +5, Stamina +60
+   - Effect: "Overcaffeinated" 45 seconds
+     - Speed +50% (good)
+     - 15% chance each step to move wrong direction (bad)
+     - Screen has slight coffee-stain vignette
+     - X's hands visually shake
+   - Flavor text: "Tại sao giá đắt thế này mà vẫn uống..."
+
+
+4. ☕ Cà Phê Nguội (penalty item, looks like regular coffee):
+   - Stamina +10 only
+   - Slight disgust animation
+   - Flavor text: "Ủ từ sáng đến giờ..."
+
+
+STAMINA SYSTEM:
+- Stamina depletes when: sprinting, using active skills, carrying heavy items
+- At 0 stamina: speed -40%, can't use active skills
+- Coffee is PRIMARY recovery method for stamina
+- Rest spots (benches, chairs) restore stamina slowly
+
+
+PLACEMENT LOGIC:
+- Library: 3-4 coffees hidden behind bookshelves, on reading tables
+- Lab: 5-6 coffees (higher stress zone), some cold variants
+- Pre-boss hallway: 2 guaranteed hot coffees (game is kind here)
+- Secret: find ALL 10 coffees → unlock "Caffeine Addict" achievement
+  + bonus cosmetic: X gets permanent coffee stain on shirt
+Design the FINAL BOSS STAGE - "Buổi Bảo Vệ Đồ Án":
+
+
+PRE-BOSS CUTSCENE:
+X walks down long empty hallway. Slow footsteps echo.
+Door at end reads: "PHÒNG BẢO VỆ ĐỒ ÁN - TA HẢI TÙNG, Ph.D"
+X takes deep breath. Opens door.
+Room: Single spotlight. One chair for X. Long table with 
+      silhouetted figure behind it.
+THT: "...Em đã đến."
+THT: "Ta nghe nói em đã vượt qua thư viện... và phòng lab."
+THT: "Nhưng đó chỉ là khởi đầu."
+THT stands up. The room seems to grow larger.
+THT: "Bây giờ... hãy bảo vệ đồ án của em."
+
+
+BOSS DESIGN - TẠ HẢI TÙNG (THE FINAL BOSS):
+Visual: Distinguished professor. 
+Suit. Reading glasses. Holds a RED PEN (his weapon).
+Serious expression. Occasionally checks watch.
+HP: 1000 (3 phases)
+Arena: Circular defense room, podium in center for X,
+       THT paces behind the judge table
+
+
+PHASE 1 - "Câu Hỏi Căn Bản" (HP 1000→700):
+Mechanic: Multiple choice Q&A battle
+
+
+Attack: THT asks question, 3 answer choices float as platforms
+        X must STAND ON correct answer within 5 seconds
+        Wrong answer: fall + -25 HP + THT red-pens your thesis (-morale)
+        
+Questions:
+Q1: "Tại sao em chọn thuật toán này?"
+    A: "Em thấy trên mạng" (-25HP if chosen)
+    B: "Em... copy bạn" (-40HP if chosen, THT visibly disappointed)  
+    C: "Vì độ phức tạp phù hợp với bài toán" (CORRECT, +10HP)
+
+
+Q2: "Dataset của em có bao nhiêu records?"
+    A: "Khoảng... nhiều" (-25HP)
+    B: "Em chưa đếm" (-35HP)
+    C: "10,847 records sau khi clean data" (CORRECT)
+
+
+Q3: "Kết quả accuracy 99% - em có tin không?"
+    A: "Tin chứ, em train kỹ lắm" (-30HP - overfit trap)
+    B: "Không tin ạ, có thể overfit" (CORRECT +15HP, THT nods slightly)
+    C: "Tùy thầy ạ" (-20HP)
+
+
+THT Phase 1 taunts:
+- "Hmm..." (long pause, terrifying)
+- "Em có chắc không?"
+- "Đọc lại slide đi."
+
+
+PHASE 2 - "Đào Sâu" (HP 700→350):
+New mechanic: Dodge + Answer simultaneously
+
+
+THT now throws FALLING PAPERS from above (dodge mechanics)
+While dodging, Q&A continues on side panel
+
+
+Papers contain: failing grades, red corrections, 
+                "Chỉnh lại đi", "Sai rồi", "Thiếu reference"
+
+
+Dodge pattern: Papers fall in columns, X must slide left/right
+
+
+Simultaneously, harder questions appear:
+Q4: "Code của em O(n²) - tại sao không dùng O(n log n)?"
+    A: "Em không biết O(n log n) là gì" (-40HP)
+    B: "Vì dataset nhỏ, O(n²) acceptable trong context này" (CORRECT)
+    C: "Vì O(n²) nhìn quen hơn" (-35HP + THT removes glasses, 
+                                     maximally concerning)
+
+
+Q5: "Hệ thống của em deploy ở đâu?"
+    A: "Localhost ạ" (-50HP, THT sighs)
+    B: "Em deploy lên cloud với CI/CD pipeline" (CORRECT)
+    C: "Máy bạn em" (-45HP)
+
+
+ARTIFACT USAGE IN BOSS FIGHT:
+- 🧠 Não (Q): Slow motion - papers fall slowly, more time to answer
+- 💻 USB (E): Force Compile - THT momentarily distracted, 
+              skip one question (1 use only in boss fight)
+- ☕ Coffee: Stamina restore for dodging
+
+
+PHASE 3 - "Câu Hỏi Cuối" (HP 350→0):
+
+
+THT walks from behind table. Stands directly in front of X.
+Room goes quiet.
+THT: "Code em chạy được... Nhưng em HIỂU không?"
+
+
+FINAL PUZZLE appears on screen:
+╔══════════════════════════════╗
+║  if(codeWorks &&             ║
+║     studentUnderstands) {    ║
+║       return ???;            ║  
+║  }                           ║
+╚══════════════════════════════╝
+
+
+X must TYPE the answer (text input):
+Correct: "PASS" (any caps variation accepted)
+Easter egg answers:
+- "GRADUATE" → also accepted, THT smiles slightly  
+- "IDK" → -30HP, "Vậy mà dám nộp..."
+- "HELP" → -20HP, but coffee item appears as consolation
+- Timeout (15s) → -50HP, phase resets
+
+
+On typing PASS:
+Code compiles. Green light fills room.
+THT: "...Được."
+[Long pause]
+THT: "Em qua rồi."
+
+
+BOSS DEFEAT SEQUENCE:
+Dramatic slow motion. Red pen drops.
+Room cracks. Light pours through.
+THT: "Nhớ nộp hardcopy trước 5 giờ chiều."
+[Room collapses in slow motion]
+X: "Vâng ạ..." [barely conscious]
+Design the ENDING and GAME SYSTEMS:
+
+
+ENDING CUTSCENE:
+Scene 1: White light fades. X's dorm room. Morning.
+Scene 2: Laptop on desk. Notification sound.
+Scene 3: Close up - browser tab: "ĐH... - Nộp Đồ Án"
+Scene 4: Status: "✅ ASSIGNMENT SUBMITTED SUCCESSFULLY - 07:43 AM"
+Scene 5: New notification: SMS from unknown number
+         "Chúc mừng em đã qua môn. - THT"
+Scene 6: X stares at phone. Then laughs. Falls back on bed.
+Scene 7: Credits roll over X sleeping peacefully (finally).
+Scene 8: Post-credits: THT at desk, reading X's thesis, 
+         tiny smile, writes "8.5/10" in red pen.
+
+
+ACHIEVEMENT SYSTEM:
+🏆 "Sinh Viên Gương Mẫu" - Answer all boss questions correctly (1st try)
+☕ "Caffeine Addict" - Collect all 10 coffees in game
+📚 "Đọc Sách Thật Sự" - Complete library puzzle with 0 mistakes  
+🐛 "Debugger Huyền Thoại" - Clear Lab without taking damage in wave 4-5
+🎓 "Tốt Nghiệp Loại Giỏi" - Beat game with HP > 50 in final boss
+😅 "Sống Sót Là Đủ" - Beat game with HP between 1-10
+🤙 "Đến Trễ Nhưng Có Mặt" - Die 3 times before finishing
+
+
+UI/HUD DESIGN:
+Top left: HP bar (red), Stamina bar (yellow), Morale bar (blue)
+Top right: Artifact slots (3), Coffee counter
+Bottom: Mini-map, Current objective
+Center bottom: Interaction prompt when near objects
+
+
+SAVE SYSTEM:
+- Auto-save at start of each stage
+- Manual save at "Ghế Nghỉ" rest spots
+- Continue from last checkpoint on death (no permadeath)
+- 3 death = "Gia Hạn" mode: +20% max HP (accessibility option)
+
+
+DIFFICULTY SETTINGS:
+Normal: "Sinh Viên Bình Thường"  
+Hard: "Học Bổng" (less coffee spawns, stricter timers)
+Easy: "Môn Tự Chọn" (hints always on, more HP)
+You are a LibGDX Java developer. Create a GameScreen called "FinalOutsideScreen.java".
+
+
+ASSETS AVAILABLE:
+- Tilemap: "Final Outside.tmx" (already created in Tiled)
+- Player spritesheet: frames 4.png to 25.png (walking animation)
+
+
+REQUIREMENTS:
+1. Load and render "Final Outside.tmx" using TmxMapLoader + OrthogonalTiledMapRenderer
+2. Load player sprite from the numbered PNG frames (4–25),
+   group into 4 directional animations (up/down/left/right, ~4-5 frames each)
+3. Player spawns at map center, WASD movement
+4. Collision detection with tilemap object layer named "collision"
+5. Trigger zone: when player reaches door object named "entrance_tang1",
+   transition to Tang1Screen with fade-out effect
+6. Background ambient: no enemies here, safe zone
+7. HUD: show player HP bar top-left, stamina bar below it
+
+
+Use LibGDX Screen interface, implement show(), render(), dispose() properly.
+Create "Tang1Screen.java" in LibGDX Java.
+
+
+ASSETS AVAILABLE:
+- Tilemap: "tang1.tmx"
+- Tileset: "tang1.png"
+- Same player spritesheet as FinalOutsideScreen
+
+
+REQUIREMENTS:
+1. Load "tang1.tmx" with its tileset "tang1.png"
+2. This is a TRANSITION corridor - player walks from entrance to library door
+3. Add 2-3 sleeping student NPCs as static sprites (use any character frame, 
+   tint gray to show sleeping), placed on benches/floor
+4. Scattered items on floor (use placeholder rectangles for now):
+   - 1x Coffee item (yellow circle placeholder) → on pickup: Stamina +30
+   - 1x Note item (white rectangle) → shows hint dialogue: 
+     "Nghe nói thủ thư hôm nay đang rất... khó tính"
+5. Trigger zone at end of corridor: "entrance_library" → transition to LibraryScreen
+6. Trigger zone behind player: "back_outside" → return to FinalOutsideScreen
+7. Add footstep sound placeholder (empty AudioManager call)
+Create "LibraryScreen.java" in LibGDX Java.
+
+
+ASSETS AVAILABLE:
+- Background image: "Library.jpg" — render as static background
+- Player spritesheet: frames 4.png–25.png
+- Boss THT: NOT here yet, this stage has Librarian boss (use placeholder)
+
+
+REQUIREMENTS:
+1. Render "Library.jpg" as fullscreen background (scale to fit viewport)
+2. Overlay collision boxes manually (no tmx for this room):
+   - Bookshelf walls: Rectangle array defining maze boundaries
+   - 3 sleeping students as obstacles (static gray sprites)
+3. PUZZLE MECHANIC - "Sắp xếp sách":
+   Create class BookPuzzle.java:
+   - Display 8 book objects (colored rectangles) with subject names:
+     ["Toán cao cấp", "CTDL & GT", "Mạng máy tính", 
+      "CSDL", "Lập trình Java", "Kỹ nghệ PM", "AI", "Đồ án"]
+   - Display 8 semester slots (Học kỳ 1 → 8) as drop zones
+   - Player uses mouse click to drag books to correct semester
+   - Wrong placement: screen flash red + HP -10
+   - All correct: doors open → spawn LIBRARIAN BOSS
+4. LIBRARIAN BOSS (placeholder rectangle, red color):
+   - HP: 500, moves toward player
+   - Attack: throws book projectiles (small brown rectangles) every 2 seconds
+   - Player pistol (SPACE to shoot, bullet = small yellow rectangle)
+   - On defeat: drop artifact "Não 100%" (glowing blue circle)
+   - Artifact pickup → save to GameState.hasNao = true
+5. On artifact collected: fade transition to LabScreen
+Create "LabScreen.java" in LibGDX Java.
+
+
+ASSETS AVAILABLE:
+- Background: "Lab.jpg" — render as fullscreen background
+
+
+REQUIREMENTS:
+1. Render "Lab.jpg" as background
+2. WAVE SYSTEM - create WaveManager.java:
+   Wave 1: spawn 3 NullPointerEnemy
+   Wave 2: spawn 3 NullPointerEnemy + 2 SyntaxErrorEnemy  
+   Wave 3: spawn 1 InfiniteLoopEnemy + 3 NullPointerEnemy
+   Wave 4: lights-out mode (darken screen 70%) + mixed enemies
+   Wave 5: 1 StackOverflowEnemy (splits into 2 on death)
+
+
+3. ENEMY CLASSES (all extend BaseEnemy.java):
+   
+   NullPointerEnemy:
+   - Red floating rectangle, label "NPE" 
+   - Moves toward player, contact damage 10HP
+   - HP: 30, dies in 3 pistol shots
+   
+   SyntaxErrorEnemy:
+   - Orange rectangle, label "SyntaxErr"
+   - Stays at distance, throws semicolon projectiles every 1.5s
+   - HP: 25
+   
+   InfiniteLoopEnemy:
+   - Large spinning purple rectangle
+   - Bounces off walls, high HP: 80
+   - Weak point: center (double damage)
+   
+   StackOverflowEnemy:
+   - Giant dark red rectangle
+   - On death: splits into 2 smaller versions (max split once)
+   - Must kill all pieces to complete wave
+
+
+4. ITEM DROPS (random on enemy death, 30% chance):
+   - Coffee (yellow) → Stamina +30
+   - Energy Drink (green) → Stamina +40  
+   - Khô Gà (brown) → HP +25, show tooltip "Còn hạn dùng... có lẽ vậy"
+
+
+5. SKILLS (keyboard shortcuts):
+   Q = Slow motion 3s (requires Não artifact from Library)
+   E = Force Compile: stun all enemies 2s (requires USB artifact)
+   F = Stack Trace: show all enemy positions highlighted 5s
+
+
+6. All waves cleared → USB artifact spawns at room center
+   USB pickup → GameState.hasUsb = true → fade to BossRoomScreen
+Create "BossRoomScreen.java" in LibGDX Java.
+
+
+ASSETS AVAILABLE:
+- Background: "Boss Room.jpg" — render as fullscreen background  
+- Boss sprite: "Boss THT.png" — actual sprite available!
+
+
+REQUIREMENTS:
+1. Render "Boss Room.jpg" as background
+2. Load "Boss THT.png" as boss sprite, position at top-center of room
+3. CUTSCENE on enter (skip-able, press ENTER):
+   Show dialogue boxes sequentially:
+   THT: "...Em đã đến."
+   THT: "Bây giờ... hãy bảo vệ đồ án của em."
+   [PRESS ENTER TO CONTINUE]
+
+
+4. BOSS FIGHT - 3 phases, create THTBoss.java:
+
+
+   PHASE 1 (HP 1000→700) - Q&A Battle:
+   Create QuestionPanel.java:
+   - Show question text at top of screen
+   - 3 answer buttons (A, B, C) appear as floating platforms
+   - Player must click/walk to correct answer within 5 seconds
+   - Timer bar visible, counts down
+   - Wrong: HP -25, screen flash red
+   - Correct: HP +5, boss takes 50 damage
+   Questions array: hardcode 5 questions from the game script
+
+
+   PHASE 2 (HP 700→350) - Dodge + Answer:
+   - Enable paper projectiles falling from top of screen
+   - Papers are Rectangle objects, random X positions, fall at speed 150
+   - Player must dodge (WASD) while answering questions on side panel
+   - Papers labeled "SAI", "CHỈNH LẠI", "THIẾU REF" (draw text on rect)
+   - Boss sprite changes tint slightly darker (more intense)
+   - THT walks from behind table: lerp boss position toward center
+
+
+   PHASE 3 (HP 350→0) - Final Code Puzzle:
+   Display on screen:
+   ┌─────────────────────────────┐
+   │  if(codeWorks &&            │
+   │     studentUnderstands) {   │
+   │       return ???;           │  
+   │  }                          │
+   └─────────────────────────────┘
+   TextField input appears (LibGDX TextField widget)
+   Player types answer, press ENTER to submit
+   Correct answer = "PASS" (case insensitive)
+   Wrong: HP -30, try again
+   Correct: trigger VICTORY sequence
+
+
+5. VICTORY SEQUENCE:
+   - Boss defeat animation (tint white, fade out sprite)
+   - Screen fades to white
+   - Show final screen: laptop image (rectangle) with text:
+     "✅ ASSIGNMENT SUBMITTED SUCCESSFULLY"
+   - After 3 seconds: show credits text scrolling up
+   - Final text: "Chúc mừng em đã qua môn - THT"
+
+
+6. ARTIFACT USAGE IN BOSS:
+   If GameState.hasNao → Q key slows boss attacks 3s
+   If GameState.hasUsb → E key skips one question (1 use only)
+   Coffee items (2 placed near entrance door): Stamina +40
+Create "GameState.java" as a singleton to connect all screens:
+
+
+public class GameState {
+    public static GameState instance = new GameState();
+    
+    // Player stats
+    public int hp = 100;
+    public int maxHp = 100;
+    public int stamina = 100;
+    public int maxStamina = 100;
+    
+    // Artifacts collected
+    public boolean hasNao = false;
+    public boolean hasUsb = false;
+    public int coffeeCount = 0;
+    
+    // Progress
+    public boolean libraryCleared = false;
+    public boolean labCleared = false;
+    
+    // Screen transition
+    public String previousScreen = "";
+}
+
+
+Also create "ScreenTransition.java":
+- fadeOut(Screen next, float duration) method
+- Black rectangle overlay, alpha 0→1, then switch screen
+- fadeIn on new screen: alpha 1→0
+- duration: 0.5 seconds default
+
+
+Create "MainGame.java" extending Game:
+- setScreen(new FinalOutsideScreen(this)) on create()
+- Pass MainGame reference to all screens for screen switching
